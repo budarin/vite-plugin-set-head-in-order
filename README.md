@@ -1,27 +1,34 @@
 ## vite-plugin-set-head-in-order
 
-Плагин Vite, который упорядочивает элементы внутри `<head>` по правилам capo.js, сохраняя порядок элементов внутри каждой группы.
+Russian documentation: [README.ru.md](https://github.com/budarin/vite-plugin-set-head-in-order/blob/master/README.ru.md)
 
-### Почему
+A Vite plugin that reorders direct children of `<head>` according to [capo.js](https://rviscomi.github.io/capo.js/user/rules/) rules, preserving the original order within each group.
 
-- Правильный порядок элементов в `<head>` влияет на производительность и корректность загрузки ресурсов.
-- Плагин реализует порядок групп согласно правилам capo.js: `meta`, `base`, `title`, подсказки соединений, скрипты и стили в нужной последовательности, разделённые по типам.
+### Why
 
-### Ссылка на правила capo.js
+- The order of elements in `<head>` affects performance and how resources load.
+- This plugin applies capo.js group ordering: `meta`, `base`, `title`, connection hints, scripts, and styles in the intended sequence, split by type.
 
-- Правила упорядочивания: [capo.js — User rules](https://rviscomi.github.io/capo.js/user/rules/)
+### capo.js reference
 
-### Установка
+- Ordering rules: [capo.js — User rules](https://rviscomi.github.io/capo.js/user/rules/)
+
+### Requirements
+
+- [Vite](https://vite.dev/) 8+
+- Node.js 20.19+ (same range as Vite 8)
+
+### Install
 
 ```bash
 pnpm add -D @budarin/vite-plugin-set-head-in-order
-# или
+# or
 npm i -D @budarin/vite-plugin-set-head-in-order
-# или
+# or
 yarn add -D @budarin/vite-plugin-set-head-in-order
 ```
 
-### Использование
+### Usage
 
 ```ts
 // vite.config.ts
@@ -33,35 +40,35 @@ export default defineConfig({
 });
 ```
 
-### Что делает
+### What it does
 
-- Обрабатывает только прямых потомков `head`.
-- Классифицирует элементы по группам в порядке capo.js и пересобирает `head`, сохраняя исходный порядок элементов внутри каждой группы.
+- Only processes **direct** children of `head`.
+- Classifies nodes into capo.js groups and rebuilds `head`, keeping the original order **within** each group.
 
-Ключевые моменты порядка:
+Important ordering details:
 
-- Синхронные скрипты (inline и простые внешние без async/defer/module) идут ДО любых preload.
-- Синхронные стили (`link[rel="stylesheet"]`, `style`) стоят ПЕРЕД прелоадом стилей.
-- Прелоад стилей — выше прелоада скриптов (`modulepreload`, `preload[as="script"]`).
+- Synchronous scripts (inline and plain external without `async` / `defer` / `module`) come **before** any `preload` links.
+- Synchronous styles (`link[rel="stylesheet"]`, `style`) come **before** style preloads.
+- Style preloads are ordered above script preloads (`modulepreload`, `preload[as="script"]`).
 
-### Порядок элементов в head (человеческим языком)
+### Head order
 
-1. Базовые метаданные страницы: кодировка, служебные заголовки (http-equiv), настройки вьюпорта.
-2. Базовый URL для ссылок (`<base>`), затем заголовок страницы (`<title>`).
-3. Ранние настройки модулей: карта импортов (`importmap`).
-4. Подсказки сети: установки соединения заранее (preconnect, dns-prefetch).
-5. Блок стилей и скриптов в таком порядке:
-    - Сначала инлайн‑скрипты (обычные, без async/defer/module).
-    - Затем инлайн‑стили (`<style>`).
-    - прелоад стилей (link rel="preload" as="style")
-    - загрузка обычных таблиц стилей (link rel="stylesheet").
-    - Затем прелоад скриптов (link rel="modulepreload" и preload as="script").
-    - Затем загрузка скриптов: сначала обычные внешние (plain src), потом async/ES‑модули, затем defer.
-6. Прочие прелоады ресурсов (шрифты, изображения и т.п.).
-7. Остальное: прочие мета‑теги, иконки/манифест/предвыборка (prefetch, prerender).
+1. Core metadata: charset, `http-equiv` meta tags, viewport.
+2. Document base (`<base>`), then `<title>`.
+3. Early module setup: import maps (`importmap`).
+4. Connection hints: `preconnect`, `dns-prefetch`.
+5. Styles and scripts in this order:
+    - Inline scripts (classic, no `async` / `defer` / `module`).
+    - Inline styles (`<style>`).
+    - Style preloads (`link[rel="preload"][as="style"]`).
+    - Stylesheets (`link[rel="stylesheet"]`).
+    - Script preloads (`link[rel="modulepreload"]`, `link[rel="preload"][as="script"]`).
+    - Scripts: plain blocking external, then `async` / ES modules, then `defer`.
+6. Other preloads (fonts, images, and so on).
+7. Everything else: other `meta` tags, icons, manifest, `prefetch` / `prerender`, etc.
 
-Порядок внутри каждой группы НЕ меняется.
+Order **within** each group is unchanged.
 
-### Лицензия
+### License
 
 MIT
