@@ -1,6 +1,8 @@
 ## vite-plugin-set-head-in-order
 
-Russian documentation: [README.ru.md](https://github.com/budarin/vite-plugin-set-head-in-order/blob/master/README.ru.md)
+[Russian documentation](https://github.com/budarin/vite-plugin-set-head-in-order/blob/master/README.ru.md)
+
+Requirements: Vite 8 or later.
 
 A Vite plugin that reorders direct children of `<head>` according to [capo.js](https://rviscomi.github.io/capo.js/user/rules/) rules, preserving the original order within each group.
 
