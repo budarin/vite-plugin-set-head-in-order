@@ -1,6 +1,6 @@
 {
     "name": "@budarin/vite-plugin-set-head-in-order",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "description": "Vite plugin to set elements in head in right order",
     "keywords": [
         "vite",
@@ -23,10 +23,10 @@
         "node": ">=20.19.0"
     },
     "devDependencies": {
-        "@types/node": "^24.12.2",
-        "prettier": "^3.8.1",
+        "@types/node": "^24.19.5",
+        "prettier": "^3.10.2",
         "typescript": "^5.9.3",
-        "vite": "^8.0.5"
+        "vite": "^8.4.2"
     },
     "dependencies": {
         "cheerio": "^1.2.0"
